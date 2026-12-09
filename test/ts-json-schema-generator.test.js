@@ -35,6 +35,7 @@ describe("ts-json-schema-generator", () => {
     });
 
     it("correctly generates JSON schema for a typescript interface", async () => {
+        await writeFile(join(tmpDir, "tsconfig.json"), JSON.stringify({ compilerOptions: { types: [] } }));
         await writeFile(join(tmpDir, "interface.ts"), "export interface TestInterface { foo: string; bar: number; }\n");
         const { stdout, stderr } = await execAsync("node bin/ts-json-schema-generator.mjs -p interface.ts", { cwd: tmpDir });
         assert.equal(stderr, "");
